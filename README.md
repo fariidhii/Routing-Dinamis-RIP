@@ -1,7 +1,5 @@
 # Simulasi Routing Dinamis RIP – Cisco Packet Tracer
 
-Tugas mata kuliah **Komunikasi Data dan Jaringan Komputer**, STMIK TIME (2024).
-
 Proyek ini mensimulasikan jaringan dengan 9 router yang saling terhubung, di mana setiap router melayani satu jaringan LAN. Seluruh router menggunakan protokol routing dinamis **RIP** sehingga setiap PC dapat berkomunikasi dengan PC di jaringan mana pun tanpa perlu menulis rute secara manual.
 
 ![Topologi jaringan](topologi.png)

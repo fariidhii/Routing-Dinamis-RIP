@@ -48,7 +48,7 @@ Router1 berperan sebagai router pusat yang terhubung ke Router0, Router3, Router
 ## Langkah Konfigurasi
 
 1. **Pengalamatan PC** – Setiap PC diberi IP statis sesuai jaringan LAN-nya, dengan interface router di LAN tersebut sebagai default gateway.
-2. **Pengalamatan interface router** – Setiap interface FastEthernet (ke LAN) dan Serial (ke router lain) diberi IP sesuai tabel di atas, lalu diaktifkan dengan `no shutdown`. Clock rate diatur di sisi kabel serial DCE.
+2. **Pengalamatan interface router** – Setiap interface FastEthernet (ke LAN) dan Serial (ke router lain) diberi IP sesuai tabel di atas, lalu diaktifkan dengan `no shutdown`.
 3. **Routing RIP** – Di setiap router, RIP diaktifkan dan seluruh jaringan yang terhubung langsung ke router tersebut didaftarkan dengan perintah `network`.
 4. **Menyimpan konfigurasi** – `copy running-config startup-config` di setiap router.
 
@@ -57,7 +57,6 @@ Router1 berperan sebagai router pusat yang terhubung ke Router0, Router3, Router
 ```
 enable
 configure terminal
-hostname R1
 
 interface FastEthernet0/0
  ip address 192.168.6.1 255.255.255.0
@@ -65,7 +64,6 @@ interface FastEthernet0/0
 
 interface Serial0/0/0
  ip address 192.168.10.1 255.255.255.0
- clock rate 64000
  no shutdown
 
 ! ulangi untuk link serial lainnya (192.168.11.0, 12.0, 13.0)
@@ -86,8 +84,6 @@ copy running-config startup-config
 ## Pengujian
 
 Konektivitas diuji dengan `ping` dan `tracert` dari satu PC ke PC di jaringan lain, misalnya dari PC1 (Router6) ke PC6 (Router8), yang melewati Router6 → Router3 → Router1 → Router5 → Router8.
-
-![Hasil ping](hasil-ping.png)
 
 Tabel routing yang dipelajari melalui RIP dapat dilihat dengan `show ip route` (rute bertanda `R`).
 
